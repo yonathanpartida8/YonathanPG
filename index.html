@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>TE AMO MARISSA-YNTHN ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Montserrat:wght@300;500&display=swap" rel="stylesheet">
+    <style>
+        /* RESET & BASE */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #050510;
+            color: white;
+            font-family: 'Montserrat', sans-serif;
+            overflow-x: hidden;
+            width: 100vw;
+        }
+
+        /* CANVAS - FONDO FIJO */
+        #universe {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: radial-gradient(ellipse at bottom, #1b2735 0%, #090a0f 100%);
+        }
+
+        /* REPRODUCTOR DE MÚSICA ESTÉTICO */
+        .music-player {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 100;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 10px 15px;
+            border-radius: 30px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .music-player:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .music-player span {
+            font-size: 0.7rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .icon-play {
+            width: 0; height: 0; 
+            border-top: 8px solid transparent;
+            border-bottom: 8px solid transparent;
+            border-left: 12px solid white;
+        }
+
+        /* SCROLL CONTAINER */
+        .container {
+            position: relative;
+            z-index: 10;
+            width: 100%;
+        }
+
+        /* SECCIONES DE TEXTO */
+        .section {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 2rem;
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 1.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+
+        .section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* TIPOGRAFÍA */
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(to right, #e2b0ff, #9f44d3);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 20px rgba(159, 68, 211, 0.5);
+        }
+
+        p {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            max-width: 600px;
+            color: #dcdcdc;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.8);
+        }
+
+        /* EL FINAL */
+        .final-message {
+            font-size: 5rem;
+            animation: heartbeat 2s infinite;
+        }
+
+        @keyframes heartbeat {
+            0% { transform: scale(1); text-shadow: 0 0 10px #ff0055; }
+            50% { transform: scale(1.1); text-shadow: 0 0 30px #ff0055, 0 0 60px #ff0055; }
+            100% { transform: scale(1); text-shadow: 0 0 10px #ff0055; }
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s infinite;
+            opacity: 0.7;
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {transform: translateX(-50%) translateY(0);}
+            40% {transform: translateX(-50%) translateY(-10px);}
+            60% {transform: translateX(-50%) translateY(-5px);}
+        }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 2.8rem; }
+            .final-message { font-size: 3.2rem; }
+            p { font-size: 1rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="music-player" onclick="toggleMusic()">
+        <div id="music-icon" class="icon-play"></div>
+        <span id="music-status">Poner música</span>
+    </div>
+
+    <audio id="bgMusic" loop>
+        <source src="cancion.mp3" type="audio/mpeg">
+    </audio>
+
+    <canvas id="universe"></canvas>
+
+    <div class="container">
+        
+        <section class="section visible">
+            <p style="letter-spacing: 3px; text-transform: uppercase; font-size: 0.7rem; margin-bottom: 20px;">Activa la música arriba a la derecha, porfi</p>
+            <h1>Hola, mi amorcito</h1>
+            <p>¿Sabes? A veces me quedo pensando en lo improbable que fue encontrarte. Entre tantos caminos, tantas decisiones pequeñas, tantos días que pudieron ser distintos… y aun así, aquí estás tú, aquí estamos nosotros...</p>
+            <div class="scroll-indicator">DESLIZA HACIA ABAJO, porfi. &darr;</div>
+        </section>
+
+        <section class="section">
+            <p>No eres solo alguien que amo.
+Eres alguien que me calma cuando todo en mi cabeza hace ruido.
+Eres quien convierte días normales en recuerdos que quiero guardar para siempre.
+Eres esa sensación rara de “estoy en casa” aunque estemos en cualquier lugar y en distancia...</p>
+        </section>
+
+        <section class="section">
+            <p>No te amo solo en los días fáciles.
+Te amo en los días donde estás cansada.
+En los días donde dudas.
+En los días donde no quieres hablar mucho.
+Porque amarte no depende de cómo esté el día… depende de quién eres tú...</p>
+            <h1>:D</h1>
+            <p>Quiero ser alguien que te sume paz.
+Alguien con quien puedas ser tú sin pensar demasiado.
+Alguien que esté cuando sonrías… y también cuando no tengas ganas de sonreír...</p>
+        </section>
+
+        <section class="section">
+            <p>Si el mundo se vuelve caótico, si todo cambia, si los días se ponen pesados…
+yo voy a seguir eligiéndote.
+No por costumbre.
+No por miedo.
+Sino porque de verdad te quiero en mi vida,</p>
+            <p>Y si algún día dudas de lo importante que eres para mí,
+solo recuerda esto: No te quiero en mi vida como algo bonito que pasó. Te quiero en mi vida como algo que sigue pasando todos los días. Te amo Muchisimo, amorcito.🫂💗🤍</p>
+            <p style="margin-top: 20px; font-style: italic; font-size: 0.9rem;">(Toca :D la pantalla para crear constelaciones para ti)</p>
+        </section>
+
+        <section class="section">
+            <p>Gracias por ser mi luz bonita,</p>
+            <p>mi paz,</p>
+            <p>y mi todo.</p>
+        </section>
+
+        <section class="section">
+            <p>Simplemente quería recordarte...</p>
+            <br>
+            <h1 class="final-message">Te amo,<br>Marissa</h1>
+            <p style="margin-top: 30px;">ERES UNA PERSONITA MARAVILLOSA Y MUY FUERTE, TE AMO MUCHOTE MI AMOR ❤️</p>
+        </section>
+        
+        <div style="height: 40vh;"></div>
+    </div>
+
+    <script>
+        // LÓGICA DE MÚSICA
+        const audio = document.getElementById('bgMusic');
+        const musicStatus = document.getElementById('music-status');
+        const musicIcon = document.getElementById('music-icon');
+
+        function toggleMusic() {
+            if (audio.paused) {
+                audio.play();
+                musicStatus.innerText = "Música ON";
+                musicIcon.style.borderLeft = "none";
+                musicIcon.style.border = "double white";
+                musicIcon.style.borderWidth = "0px 0px 0px 10px";
+                musicIcon.style.height = "15px";
+                musicIcon.style.width = "10px";
+            } else {
+                audio.pause();
+                musicStatus.innerText = "Música OFF";
+                musicIcon.style.border = "none";
+                musicIcon.style.borderTop = "8px solid transparent";
+                musicIcon.style.borderBottom = "8px solid transparent";
+                musicIcon.style.borderLeft = "12px solid white";
+                musicIcon.style.height = "0";
+                musicIcon.style.width = "0";
+            }
+        }
+
+        // LÓGICA DEL UNIVERSO (CANVAS)
+        const canvas = document.getElementById('universe');
+        const ctx = canvas.getContext('2d');
+        let width, height;
+        let stars = [];
+        const numStars = 400;
+        let touchX = null, touchY = null;
+        let touchParticles = [];
+
+        function resize() {
+            width = window.innerWidth;
+            height = window.innerHeight;
+            canvas.width = width;
+            canvas.height = height;
+            createStars();
+        }
+
+        class Star {
+            constructor() { this.reset(); }
+            reset() {
+                this.x = Math.random() * width;
+                this.y = Math.random() * height;
+                this.size = Math.random() * 2;
+                this.speed = Math.random() * 0.5 + 0.1;
+                this.brightness = Math.random();
+                this.brightnessChange = (Math.random() * 0.02) + 0.005;
+            }
+            update() {
+                this.y -= this.speed;
+                this.brightness += this.brightnessChange;
+                if (this.brightness >= 1 || this.brightness <= 0) this.brightnessChange = -this.brightnessChange;
+                if (this.y < 0) { this.reset(); this.y = height; }
+            }
+            draw() {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(255, 255, 255, ${this.brightness})`;
+                ctx.fill();
+            }
+        }
+
+        class TouchParticle {
+            constructor(x, y) {
+                this.x = x; this.y = y;
+                this.size = Math.random() * 3 + 1;
+                this.speedX = (Math.random() - 0.5) * 4;
+                this.speedY = (Math.random() - 0.5) * 4;
+                this.color = `hsl(${Math.random() * 60 + 280}, 100%, 70%)`;
+                this.life = 100;
+            }
+            update() { this.x += this.speedX; this.y += this.speedY; this.life -= 2; this.size *= 0.95; }
+            draw() {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fillStyle = this.color;
+                ctx.globalAlpha = this.life / 100;
+                ctx.fill();
+                ctx.globalAlpha = 1;
+            }
+        }
+
+        function createStars() {
+            stars = [];
+            for (let i = 0; i < numStars; i++) stars.push(new Star());
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, width, height);
+            stars.forEach(star => { star.update(); star.draw(); });
+            if (touchX != null && touchY != null) {
+                stars.forEach(star => {
+                    const dx = star.x - touchX;
+                    const dy = star.y - touchY;
+                    const distance = Math.sqrt(dx * dx + dy * dy);
+                    if (distance < 150) {
+                        ctx.beginPath();
+                        ctx.moveTo(touchX, touchY);
+                        ctx.lineTo(star.x, star.y);
+                        ctx.strokeStyle = `rgba(180, 100, 255, ${1 - distance/150})`;
+                        ctx.lineWidth = 0.5;
+                        ctx.stroke();
+                        star.brightness = 1;
+                    }
+                });
+                for(let i=0; i<2; i++) touchParticles.push(new TouchParticle(touchX, touchY));
+            }
+            for (let i = 0; i < touchParticles.length; i++) {
+                touchParticles[i].update();
+                touchParticles[i].draw();
+                if (touchParticles[i].life <= 0) { touchParticles.splice(i, 1); i--; }
+            }
+            requestAnimationFrame(animate);
+        }
+
+        window.addEventListener('resize', resize);
+        window.addEventListener('touchmove', e => { touchX = e.touches[0].clientX; touchY = e.touches[0].clientY; });
+        window.addEventListener('touchstart', e => { touchX = e.touches[0].clientX; touchY = e.touches[0].clientY; });
+        window.addEventListener('touchend', () => { touchX = null; touchY = null; });
+        window.addEventListener('mousemove', e => { touchX = e.clientX; touchY = e.clientY; });
+        window.addEventListener('mouseleave', () => { touchX = null; touchY = null; });
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); });
+        }, { threshold: 0.2 });
+
+        document.querySelectorAll('.section').forEach(section => observer.observe(section));
+
+        resize();
+        animate();
+    </script>
+</body>
+</html>
